@@ -1,0 +1,7 @@
+{"version":2,"width":88,"height":8,"timestamp":0,"env":{"TERM":"xterm-256color","SHELL":"/bin/bash"}}
+[0.0,"o","$ python3 cronpulse_lite.py --log runs.jsonl run --name nightly-backup -- python3 -c \"print('backup ok')\"\n"]
+[0.05,"o","python3 cronpulse_lite.py --log runs.jsonl status\n"]
+[0.1,"o","backup ok\n"]
+[0.15,"o","JOB                      STATUS   EXIT  DURATION  LAST RUN\n"]
+[0.2,"o","nightly-backup           ok          0    0.015s  2026-12-07T19:47:52+0100\n"]
+[0.25,"o","[exit 0]\n"]

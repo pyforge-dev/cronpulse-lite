@@ -8,7 +8,23 @@ A single-file, zero-dependency Python wrapper that helps with cron job monitorin
 - Your job's exit code is passed through, so existing cron/CI logic keeps working.
 - Runs are kept in a local JSONL log you can `grep` or `jq`.
 
-Need missed-job detection, a small dashboard, or Telegram alerts? That is the full [CronPulse CLI](https://py-forge.com/products/cronpulse-cli?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite) ($99, one payment).
+Need missed-job detection, a small dashboard, or Telegram alerts? That is the full [CronPulse CLI](https://py-forge.com/products/cronpulse-cli?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite) ($99, one payment).
+
+## Demo
+
+![Real terminal output of cronpulse-lite — wrap a job and show status, recorded 7 Dec 2026 (Europe/Rome), exit code 0.](docs/demo-output.svg)
+
+Recorded 7 Dec 2026 (Europe/Rome) on this box; real command and output, no simulated results.
+
+```console
+$ python3 cronpulse_lite.py --log runs.jsonl run --name nightly-backup -- python3 -c "print('backup ok')"
+$ python3 cronpulse_lite.py --log runs.jsonl status
+backup ok
+JOB                      STATUS   EXIT  DURATION  LAST RUN
+nightly-backup           ok          0    0.015s  2026-12-07T19:47:52+0100
+```
+
+Exit code `0`.
 
 ## Install
 
@@ -74,7 +90,7 @@ Webhook payloads: Slack (`text`), Discord (`content`), anything else gets the JS
 
 Log location: `~/.cronpulse-lite.jsonl` (override with `--log` or `CRONPULSE_LITE_LOG`).
 
-## Detect missed cron jobs: cronpulse-lite vs CronPulse CLI
+## Lite vs Pro
 
 cronpulse-lite catches jobs that **fail or hang**. It cannot notice a job that **never started** (cron daemon down, server rebooted, crontab line deleted), because nothing runs to report it.
 
@@ -90,7 +106,7 @@ cronpulse-lite catches jobs that **fail or hang**. It cannot notice a job that *
 
 *CronPulse CLI (paid version) demo*
 
-One-time payment, yours to keep. No subscription. [Get CronPulse CLI →](https://py-forge.com/products/cronpulse-cli?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite). Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite) ($99, one payment).
+One-time payment, yours to keep. No subscription. [Get CronPulse CLI →](https://py-forge.com/products/cronpulse-cli?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite). Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite) ($99, one payment).
 
 More small self-hosted Python tools: [py-forge.com](https://py-forge.com/?utm_source=github&utm_medium=readme&utm_campaign=cronpulse-lite)
 
